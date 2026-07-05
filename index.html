@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Speech Chat</title>
+<link rel="icon" href="data:,">
+<script>
+document.documentElement.dataset.theme = 'dark';
+</script>
+<link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+
+<div class="header">
+  <h1>Free Speech Chat</h1>
+  <div class="controls-row">
+    <div class="control-group">
+      <label for="model-select">Model:</label>
+      <select id="model-select">
+        <option value="">Loading models...</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="voice-select">Voice:</label>
+      <div class="voice-picker">
+        <select id="voice-select">
+          <option value="">Loading voices...</option>
+        </select>
+        <button id="btn-refresh-voices" type="button" title="Refresh voices">Refresh</button>
+      </div>
+    </div>
+    <div class="tts-controls">
+      <label class="tts-toggle">
+        <input type="checkbox" id="tts-auto" checked>
+        Auto-speak
+      </label>
+      <button id="btn-stop-tts" disabled>Stop</button>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="btn-voice-help" class="btn-help">How Voice Works</button>
+  </div>
+</div>
+
+<div id="voice-help-overlay" class="help-overlay" role="dialog" aria-modal="true" aria-labelledby="voice-help-title">
+  <div class="help-modal">
+    <h2 id="voice-help-title">How Voice Works</h2>
+    <p>This app uses your browser's built-in speech APIs. Ollama returns text, the browser reads it aloud, and the microphone can capture your next reply when hands-free mode is enabled.</p>
+
+    <h3>Try speech now</h3>
+    <div class="speech-sample">
+      <textarea id="speech-sample-text" rows="2">This is a basic Web Speech API example.</textarea>
+      <button id="btn-speech-sample" type="button">Speak Example</button>
+    </div>
+
+    <h3>Voice diagnostics</h3>
+    <div class="voice-diagnostics">
+      <button id="btn-voice-diagnostics" type="button">Show Voice Details</button>
+      <pre id="voice-diagnostics-output">Voice details will appear here.</pre>
+    </div>
+
+    <h3>Current behavior</h3>
+    <ul>
+      <li>Pick a voice in the top bar.</li>
+      <li>When Auto-speak is enabled, assistant replies are spoken automatically.</li>
+      <li>When Hands-free mic is enabled, the app listens for 5 seconds after speech ends.</li>
+      <li>If you speak, the app waits for 5 seconds of silence, then sends your transcript.</li>
+      <li>You can stop speech at any time with the Stop button.</li>
+      <li>Each assistant message also has a Speak button to replay it.</li>
+    </ul>
+
+    <h3>Voice System Prompt</h3>
+    <p>When auto-speak is on, this system prompt is sent to the AI to keep responses concise and natural:</p>
+    <div class="prompt-box">You are a voice assistant. Respond conversationally, keep answers brief, and avoid formatting.</div>
+
+    <h3>Implementation Prompt</h3>
+    <p>Use this prompt when asking AI tools to add voice features in similar chat apps:</p>
+    <div class="prompt-box">Implement browser-based text-to-speech and speech recognition using the Web Speech API. Add a voice selector, an auto-speak toggle, a hands-free microphone toggle, a Stop button, and a per-message Speak button. Use speechSynthesis.getVoices(), SpeechSynthesisUtterance, SpeechRecognition or webkitSpeechRecognition, handle onvoiceschanged, and cancel current speech before starting new playback. After speech ends, listen for 5 seconds; if the user speaks, wait for 5 seconds of silence, then send the transcript.</div>
+
+    <div class="help-actions">
+      <button id="btn-close-voice-help">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="chat-container" id="chat-container">
+  <div class="message system">Select a model and start chatting. Responses will be spoken aloud if auto-speak is on.</div>
+  <div class="typing-indicator" id="typing-indicator">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<div class="input-area">
+  <textarea id="message-input" placeholder="Type your message..." rows="1"></textarea>
+  <label class="mic-toggle" title="Hands-free mic">
+    <input type="checkbox" id="mic-loop" aria-label="Hands-free mic">
+    <span aria-hidden="true">&#127908;</span>
+  </label>
+  <span class="mic-countdown" id="mic-countdown" aria-live="polite" hidden>5s</span>
+  <button id="btn-send">Send</button>
+</div>
+
+<div class="status" id="status">Ready</div>
+
+<script type="module" src="/scripts/app.js"></script>
+</body>
+</html>

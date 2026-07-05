@@ -1,0 +1,11 @@
+Free Speech Chat
+Copyright 2026 B.G. Falls LLC
+
+This project is a local browser-based chat demo for Ollama with Web Speech API
+text-to-speech and speech recognition features.
+
+The app uses browser-native speech synthesis and recognition APIs. Available
+voices and microphone recognition behavior depend on the user's browser,
+operating system, installed voices, and browser permissions.
+
+This software is provided "AS IS", without warranty of any kind.

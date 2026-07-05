@@ -1,0 +1,13 @@
+{
+  "name": "free-speech-chat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Ollama chat demo with browser Web Speech API text-to-speech and speech recognition.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
